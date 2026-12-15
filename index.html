@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Navidad! | DAM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0d1117;
+            color: #e6edf3;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 20px;
+        }
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #58a6ff;
+            font-size: 1.2rem;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+        .terminal {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            z-index: 10;
+        }
+        .terminal-header {
+            background-color: #21262d;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #30363d;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .red { background-color: #ff5f56; }
+        .yellow { background-color: #ffbd2e; }
+        .green { background-color: #27c93f; }
+        .terminal-title {
+            margin-left: 10px;
+            font-size: 0.85rem;
+            color: #8b949e;
+        }
+        .music-btn {
+            background-color: #238636;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .music-btn:hover {
+            background-color: #2ea043;
+        }
+        .music-btn.playing {
+            background-color: #da3633;
+        }
+        .terminal-body {
+            padding: 25px;
+            line-height: 1.6;
+        }
+        .keyword { color: #ff7b72; }
+        .function { color: #d2a8ff; }
+        .string { color: #a5d6ff; }
+        .comment { color: #8b949e; font-style: italic; }
+        
+        .greeting-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1f6feb22, #23863622);
+            border: 1px solid #388bfd66;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .greeting-box h1 {
+            font-size: 1.8rem;
+            color: #58a6ff;
+            margin-bottom: 10px;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        .greeting-box p {
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #c9d1d9;
+            font-size: 1rem;
+        }
+        .badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 12px;
+            background-color: #238636;
+            color: #ffffff;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .hint {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            color: #8b949e;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="terminal">
+        <div class="terminal-header">
+            <div class="header-left">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+                <span class="terminal-title">navidad.kt — &lt;DAM/&gt;</span>
+            </div>
+            <button id="musicBtn" class="music-btn" onclick="toggleMusic()">🎵 Música</button>
+        </div>
+        <div class="terminal-body">
+            <p><span class="comment">// 1 Código = N Dispositivos</span></p>
+            <p><span class="keyword">fun</span> <span class="function">celebrarNavidad</span>() {</p>
+            <p>&nbsp;&nbsp;<span class="keyword">val</span> deseos = <span class="string">"Paz, código limpio y 0 bugs"</span></p>
+            <p>&nbsp;&nbsp;<span class="function">println</span>(<span class="string">"🎄 ¡Felices Fiestas! 🎄"</span>)</p>
+            <p>}</p>
+
+            <div class="greeting-box">
+                <h1>🎄 ¡Feliz Navidad y Próspero Año Nuevo! 🎁</h1>
+                <p>Que estas fiestas compilen a la primera y vengan cargadas de buenos momentos en todas tus plataformas.</p>
+                <span class="badge">&lt;DAM/&gt; Multiplataforma</span>
+                <p class="hint">Toca en cualquier parte o pulsa "🎵 Música" para escuchar el villancico</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Efecto de nieve binaria (0 y 1) cayendo
+        const chars = ['0', '1', '❄', '*'];
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.classList.add('snowflake');
+            snow.innerText = chars[Math.floor(Math.random() * chars.length)];
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            snow.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            document.body.appendChild(snow);
+
+            setTimeout(() => {
+                snow.remove();
+            }, 6000);
+        }
+        setInterval(createSnowflake, 200);
+
+        // Sintetizador navideño (Jingle Bells en bucle con Web Audio API)
+        let audioCtx = null;
+        let isPlaying = false;
+        let loopTimeout = null;
+
+        const notes = {
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00
+        };
+
+        // Melodía: [Nota, duración en ms]
+        const melody = [
+            ['E4', 250], ['E4', 250], ['E4', 500],
+            ['E4', 250], ['E4', 250], ['E4', 500],
+            ['E4', 250], ['G4', 250], ['C4', 375], ['D4', 125], ['E4', 1000],
+            ['F4', 250], ['F4', 250], ['F4', 375], ['F4', 125],
+            ['F4', 250], ['E4', 250], ['E4', 250], ['E4', 125], ['E4', 125],
+            ['E4', 250], ['D4', 250], ['D4', 250], ['E4', 250], ['D4', 500], ['G4', 500]
+        ];
+
+        function playNote(freq, duration) {
+            if (!audioCtx || !isPlaying) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = 'triangle'; // Sonido suave tipo caja de música
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration / 1000));
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + (duration / 1000));
+        }
+
+        function playMelody(index = 0) {
+            if (!isPlaying) return;
+            if (index >= melody.length) {
+                loopTimeout = setTimeout(() => playMelody(0), 600);
+                return;
+            }
+            const [note, duration] = melody[index];
+            playNote(notes[note], duration);
+            loopTimeout = setTimeout(() => playMelody(index + 1), duration + 40);
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            if (!isPlaying) {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                isPlaying = true;
+                btn.innerText = '⏸ Pausar';
+                btn.classList.add('playing');
+                playMelody(0);
+            } else {
+                isPlaying = false;
+                clearTimeout(loopTimeout);
+                btn.innerText = '🎵 Música';
+                btn.classList.remove('playing');
+            }
+        }
+
+        // Activa la música automáticamente al primer toque en la pantalla (necesario en móviles)
+        document.body.addEventListener('click', function autoStart(e) {
+            if (e.target.id !== 'musicBtn' && !isPlaying) {
+                toggleMusic();
+            }
+            document.body.removeEventListener('click', autoStart);
+        });
+    </script>
+
+</body>
+</html>
